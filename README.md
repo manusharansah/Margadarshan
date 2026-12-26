@@ -28,7 +28,7 @@ The software is finished and tested end to end. It runs on a real road network o
 1. Sign-in is tested against a test identity provider. The real Google or Cognito flow needs a client registered in your
    account. See [docs/SECURITY.md](docs/SECURITY.md).
 2. Warehouse stock and fleet are demo data. Only you have the real figures. See [docs/INVENTORY_FORMAT.md](docs/INVENTORY_FORMAT.md).
-3. Nothing is deployed to AWS, and the Docker images have only been built by CI definitions, not run here.
+3. Nothing is deployed to AWS, and the Docker images have a CI build step but have not been verified as built or run.
 4. The travel-time, fuel and hazard models rest on published formulas and physics, not on Nepali field data. See
    [docs/MODEL.md](docs/MODEL.md) for what is verified and what would validate the rest.
 
