@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background font-sans text-foreground">
-      <header className="flex shrink-0 items-center gap-4 bg-panel px-4 py-3 text-panel-foreground md:gap-6 md:px-5">
+      <header className="flex shrink-0 items-center gap-2 bg-panel px-3 py-3 text-panel-foreground md:gap-6 md:px-5">
         <Link to="/" className="flex items-center gap-3">
           <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
             <path d="M2 26 L11 10 L17 20 L21 14 L30 26 Z" fill="currentColor" opacity="0.9" />
@@ -50,12 +50,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </svg>
           <span className="hidden text-[15px] font-semibold sm:inline">MargaAI Nepal</span>
         </Link>
-        <nav className="flex gap-1 text-[13px]" aria-label="Main">
+        <nav className="flex min-w-0 gap-1 overflow-x-auto text-[13px]" aria-label="Main">
           {NAV.filter((n) => n.to !== "/team" || ROLE_RANK[me.role] >= 1).map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-md px-2 py-1.5 text-panel-muted transition-colors hover:text-panel-foreground md:px-3"
+              className="rounded-md px-1.5 py-1.5 text-panel-muted transition-colors hover:text-panel-foreground md:px-3"
               activeProps={{ className: "bg-panel-border text-panel-foreground" }}
               activeOptions={{ exact: true }}
             >
@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        <span className="ml-auto hidden text-[12px] text-panel-muted lg:block">
+        <span className="ml-auto hidden whitespace-nowrap text-[12px] text-panel-muted lg:block">
           {error
             ? "Backend offline"
             : meta
@@ -130,7 +130,7 @@ function UserMenu({
     .map((p) => p[0]!.toUpperCase())
     .join("");
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative ml-auto shrink-0 lg:ml-0">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"

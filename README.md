@@ -4,6 +4,14 @@ MargaAI (मार्ग, "route") helps a dealer in Nepal's hills answer one qu
 deadline, which warehouses should ship, along which roads, and will it arrive in time? It routes over real road,
 elevation and rainfall data and explains each recommendation in plain language.
 
+![A delivery plan on the real Kathmandu and Kavre road network](docs/screenshots/result.png)
+
+| Phone | Inventory |
+|---|---|
+| <img src="docs/screenshots/phone.png" alt="Planning page on a phone" width="240"> | ![Warehouse inventory](docs/screenshots/inventory.png) |
+
+Screenshots use demo warehouses and test accounts; the AI text marked `[test double]` comes from the local stand-in for Gemma.
+
 | Part | Technology |
 |---|---|
 | Backend | Python 3.13, FastAPI, NetworkX (Yen's K-shortest paths, Held-Karp TSP), SQLAlchemy |

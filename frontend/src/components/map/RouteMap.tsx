@@ -56,10 +56,12 @@ export function RouteMap({
         center: [27.65, 85.5],
         zoom: 10,
       });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        maxZoom: 18,
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-      }).addTo(m);
+      // Public OSM tiles suit light use only; set VITE_TILE_URL to your own provider for production.
+      const tiles =
+        import.meta.env["VITE_TILE_URL"] ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+      L.tileLayer(tiles, { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" }).addTo(
+        m,
+      );
       L.control.zoom({ position: "topright" }).addTo(m);
       m.on("click", (e) => pick.current(e.latlng.lat, e.latlng.lng));
       roads.current = L.layerGroup().addTo(m);

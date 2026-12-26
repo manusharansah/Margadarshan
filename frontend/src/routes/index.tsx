@@ -77,8 +77,8 @@ function PlanPage() {
   );
 
   return (
-    <div className="flex h-full flex-col md:flex-row">
-      <aside className="order-2 w-full shrink-0 overflow-y-auto bg-panel px-5 py-5 text-panel-foreground md:order-1 md:w-[360px]">
+    <div className="flex h-full flex-col overflow-y-auto md:flex-row md:overflow-hidden">
+      <aside className="order-2 w-full shrink-0 md:overflow-y-auto bg-panel px-5 py-5 text-panel-foreground md:order-1 md:w-[360px]">
         <h2 className="mb-4 text-[15px] font-semibold tracking-tight">New Shipment</h2>
 
         <OrderIntake
@@ -203,7 +203,7 @@ function PlanPage() {
         </div>
       </aside>
 
-      <main className="relative order-1 h-[48vh] min-h-0 flex-1 md:order-2 md:h-auto">
+      <main className="relative order-1 h-[48vh] shrink-0 md:order-2 md:h-auto md:min-h-0 md:flex-1">
         {networkError ? (
           <div className="flex h-full items-center justify-center px-8 text-center text-sm text-muted-foreground">
             Could not load the road network: {networkError.message}
