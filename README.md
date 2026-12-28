@@ -97,7 +97,7 @@ npm run dev
 
 The ingestion step downloads roughly 50 MB of road data and elevation tiles and takes two to three minutes. The
 first run needs outbound HTTPS to `overturemaps-us-west-2.s3.amazonaws.com` and `elevation-tiles-prod.s3.amazonaws.com`.
-To run everything in containers, use `docker compose up --build`.
+To run everything in containers, set `OIDC_CLIENT_ID` and `MARGA_BOOTSTRAP_OWNER_EMAIL` (the compose file requires both), then run `docker compose up --build`.
 
 ## Repository layout
 

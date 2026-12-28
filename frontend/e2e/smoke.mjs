@@ -83,9 +83,10 @@ await page.getByRole("heading", { name: "New Shipment" }).waitFor();
 await page.waitForFunction(() => document.querySelectorAll(".leaflet-container canvas").length > 0);
 await shot(page, "01-initial");
 
-await page.getByLabel("Destination").fill("Dhul");
+// Panauti has no depot, so the best plan is a real road trip with an elevation profile.
+await page.getByLabel("Destination").fill("Panau");
 await page
-  .getByRole("button", { name: /Dhulikhel/ })
+  .getByRole("button", { name: /Panauti/ })
   .first()
   .click();
 await page
@@ -120,7 +121,7 @@ await page.locator('input[type="number"]').nth(1).fill("0.1");
 await page.locator('input[type="number"]').first().fill("3000");
 await page.getByRole("button", { name: /Find Best Route/ }).click();
 await page.getByText("Cannot be fulfilled").waitFor({ timeout: 30000 });
-assert.match(await page.locator("aside").innerText(), /try a deadline of at least/);
+assert.match(await page.locator("aside").innerText(), /Options that would work/);
 await shot(page, "04-infeasible-deadline");
 const stock = (await (await page.request.get(BASE + "/api/warehouses")).json()).warehouses.reduce(
   (t, w) => t + w.units_in_stock,
@@ -137,7 +138,7 @@ await page.getByText("Cannot be fulfilled").waitFor({ timeout: 30000 });
 // AI features (test double): figures are written by code, options are verified by the planner
 if (process.env.AI_E2E) {
   await page.getByRole("button", { name: "Clear destination" }).click();
-  await page.getByLabel("Describe the order").fill("300 units to Dhulikhel in 12 hours");
+  await page.getByLabel("Describe the order").fill("300 units to Panauti in 12 hours");
   await page.getByRole("button", { name: /Fill the form/ }).click();
   await page.getByText(/Understood: 300 units/).waitFor({ timeout: 20000 });
   assert.equal(await page.locator('input[type="number"]').first().inputValue(), "300");
@@ -222,7 +223,7 @@ await shot(page, "05-inventory");
 
 await page.getByRole("link", { name: "Orders", exact: true }).click();
 await page.getByRole("heading", { name: "Orders" }).waitFor();
-await page.getByRole("cell", { name: "Dhulikhel" }).first().waitFor();
+await page.getByRole("cell", { name: "Panauti" }).first().waitFor();
 await shot(page, "10-orders");
 
 await page.getByRole("link", { name: "Team", exact: true }).click();
